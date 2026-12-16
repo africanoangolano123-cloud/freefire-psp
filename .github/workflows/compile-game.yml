@@ -1,0 +1,24 @@
+name: Compilar jogo PSP
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: pspdev/pspdev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: make
+      - name: Juntar dados do jogo
+        run: |
+          mkdir FreeFirePSP
+          cp EBOOT.PBP FreeFirePSP/
+          cp game.dat FreeFirePSP/
+      - name: Guardar jogo
+        uses: actions/upload-artifact@v4
+        with:
+          name: FreeFirePSP
+          path: FreeFirePSP
